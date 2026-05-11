@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AirSense Ultra</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#0b0f17;
+    --card:rgba(255,255,255,0.06);
+    --stroke:rgba(255,255,255,0.08);
+
+    --text:#e5e7eb;
+    --sub:#9ca3af;
+
+    --primary:#3b82f6;
+
+    --good:#22c55e;
+    --normal:#f59e0b;
+    --bad:#ef4444;
+
+    --shadow:0 12px 30px rgba(0,0,0,0.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* 은은한 배경 */
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(59,130,246,0.15), transparent 60%);
+    top:-200px;
+    left:-200px;
+    filter:blur(60px);
+}
+
+.container{
+    width:520px;
+
+    background:var(--card);
+    backdrop-filter:blur(18px);
+
+    border:1px solid var(--stroke);
+
+    border-radius:18px;
+
+    padding:26px;
+
+    box-shadow:var(--shadow);
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.brand h1{
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.brand p{
+    font-size:12px;
+    color:var(--sub);
+    margin-top:4px;
+}
+
+/* 👇 이름 다시 포함 */
+.brand .by{
+    font-size:11px;
+    color:rgba(156,163,175,0.8);
+    margin-top:4px;
+}
+
+.logo{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#3b82f6,#60a5fa);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:22px;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    border-radius:16px;
+    padding:22px;
+
+    color:white;
+
+    position:relative;
+    overflow:hidden;
+
+    margin-bottom:16px;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(255,255,255,0.12);
+    border-radius:50%;
+    top:-120px;
+    right:-80px;
+}
+
+.hero-title{
+    font-size:12px;
+    opacity:0.85;
+}
+
+.live{
+    display:inline-block;
+    margin-left:6px;
+    font-size:10px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.15);
+}
+
+.main-value{
+    font-size:64px;
+    font-weight:800;
+    margin-top:14px;
+    letter-spacing:-2px;
+}
+
+.main-state{
+    font-size:13px;
+    margin-top:6px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    background:var(--primary);
+    color:white;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+/* CARDS */
+.cards{
+    margin-top:16px;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--stroke);
+
+    border-radius:14px;
+
+    padding:18px;
+
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:12px;
+}
+
+.station{
+    font-size:16px;
+    font-weight:600;
+}
+
+/* STATUS */
+.badge{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+}
+
+.good{background:rgba(34,197,94,0.12); color:var(--good);}
+.normal{background:rgba(245,158,11,0.12); color:var(--normal);}
+.bad{background:rgba(239,68,68,0.12); color:var(--bad);}
+
+/* DATA */
+.data{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.box{
+    background:rgba(255,255,255,0.03);
+    border-radius:12px;
+    padding:12px;
+}
+
+.label{
+    font-size:11px;
+    color:var(--sub);
+}
+
+.value{
+    margin-top:6px;
+    font-size:22px;
+    font-weight:700;
+}
+
+.loading{
+    text-align:center;
+    font-size:13px;
+    color:var(--sub);
+    padding:20px;
+}
+
+.footer{
+    margin-top:14px;
+    text-align:center;
+    font-size:11px;
+    color:var(--sub);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="brand">
+            <h1>AirSense</h1>
+            <p>Clean Air Intelligence</p>
+
+            <!-- 🔥 이름 다시 삽입 -->
+            <div class="by">by 1310이범희</div>
+        </div>
+
+        <div class="logo">☁</div>
+
+    </div>
+
+    <div class="hero">
+
+        <div class="hero-title">
+            서울 평균 미세먼지 <span class="live">LIVE</span>
+        </div>
+
+        <div class="main-value" id="mainValue">--</div>
+        <div class="main-state" id="mainState">대기 중</div>
+
+    </div>
+
+    <button onclick="getDust()">실시간 데이터 불러오기</button>
+
+    <div class="cards" id="result"></div>
+
+    <div class="footer">AirSense Ultra • by 1310이범희</div>
+
+</div>
+
+<script>
+
+function state(pm){
+    pm = Number(pm);
+
+    if(pm<=30) return ["좋음","good"];
+    if(pm<=80) return ["보통","normal"];
+    return ["나쁨","bad"];
+}
+
+async function getDust(){
+
+    document.getElementById("result").innerHTML =
+    `<div class="loading">데이터 로딩 중...</div>`;
+
+    const key = "9bc6c93f5297d37b767de20f21d01644c711aa0e2b8888027a22b22d8b6674cd";
+
+    const url =
+`https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty?serviceKey=${key}&returnType=json&numOfRows=5&pageNo=1&sidoName=서울&ver=1.0`;
+
+    try{
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        let total = 0;
+        let html = "";
+
+        data.response.body.items.forEach(v=>{
+
+            total += Number(v.pm10Value);
+
+            const s = state(v.pm10Value);
+
+            html += `
+            <div class="card">
+
+                <div class="card-top">
+                    <div class="station">${v.stationName}</div>
+                    <div class="badge ${s[1]}">${s[0]}</div>
+                </div>
+
+                <div class="data">
+
+                    <div class="box">
+                        <div class="label">PM10</div>
+                        <div class="value">${v.pm10Value}</div>
+                    </div>
+
+                    <div class="box">
+                        <div class="label">PM2.5</div>
+                        <div class="value">${v.pm25Value}</div>
+                    </div>
+
+                </div>
+
+            </div>`;
+        });
+
+        const avg = Math.round(total / data.response.body.items.length);
+        const m = state(avg);
+
+        document.getElementById("mainValue").innerText = avg;
+        document.getElementById("mainState").innerText = m[0];
+
+        document.getElementById("result").innerHTML = html;
+
+    }catch(e){
+        document.getElementById("result").innerHTML =
+        `<div class="loading">데이터 불러오기 실패</div>`;
+    }
+}
+
+</script>
+
+</body>
+</html>
